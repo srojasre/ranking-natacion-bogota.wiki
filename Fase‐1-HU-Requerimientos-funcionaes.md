@@ -1,0 +1,1 @@
+Se van a analizar ciertas Historia de usuario para poder crear los requerimentos funcionales 
