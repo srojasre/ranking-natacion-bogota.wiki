@@ -3,11 +3,11 @@ En esta wiki encontrara todo el proceso de desarrollo de la aplicación de Ranki
 ### Fase 1 - Descubrimiento y definición de requerimientos - 
 
 a) Identificar actores y usuarios
-• Administrador nacional/regional
-• Cronometradores oficiales
-• Clubes y entrenadores
-• Nadadores
-• Público (consulta resultados)
+ • Administrador nacional/regional
+ • Cronometradores oficiales
+ • Clubes y entrenadores
+ • Nadadores
+ • Público (consulta resultados)
 
 b) Recoger requerimientos funcionales
 • Gestión de eventos (fecha, lugar, pruebas, categorías).
@@ -51,7 +51,7 @@ Durante la competencia, los cronometradores envían tiempos.
 El motor de ranking calcula posiciones y puntos.
 El front-end muestra resultados y rankings.
 
-Fase 3 - Plan de desarrollo agíl -
+### Fase 3 - Plan de desarrollo agíl -
 
 a) Historias de usuario (ejemplos)
 • Como administrador, quiero crear/editar un evento para definir lugar y fecha.
