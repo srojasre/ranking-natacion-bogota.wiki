@@ -1,18 +1,24 @@
-## Analisis de actores y usuarios
-Dentro del sistema que vamos a planear encontramos diferentes actores:
-Nadadores
-Jueces
-Publico
-Equipos
-Cronometro electronico
+## Análisis de actores y usuarios
 
-** Nadadores ** 
-Estos son aquellos que compiten y hacen el tiempo 
-** Jueces ** 
-Son aquellos que verifican que el nadador no haya cometido niguna falta descalificatoria o no se haya presentado y que tienen un backup del tiempo e incluso en luagares donde no existe el cronometro electronico son los que toman el tiempo final
-** Publico **
-El publico puede incluir nadadores, que no estan compitiendo, son los que van a ver los resultados. También analizarlos o incluso reclamar sobre ellos.
-** Equipos **
-Son grupos de nadadores que tiene al menos un entrenador y que en casi todas las competencias pueden obtener puntos adicionalmente todo nadador tiene un equipo y todo equipo tiene al menos un nadador.
-** Cronometro electronico ** 
-Es la herramienta que permite medir el tiempo de forma muy precisa de una competencia de un grupo de k nadadores este resultado se conceta directamente con los jueces y es el tiempo final, no todas las competencias tienen este tipo de cronometro.
+Dentro del sistema que vamos a planear encontramos diferentes actores:
+
+- Nadadores  
+- Jueces  
+- Público  
+- Equipos  
+- Cronómetro electrónico  
+
+### **Nadadores**  
+Estos son aquellos que compiten y hacen el tiempo.
+
+### **Jueces**  
+Son aquellos que verifican que el nadador no haya cometido ninguna falta descalificatoria o no se haya presentado. Además, tienen un respaldo del tiempo. En lugares donde no existe el cronómetro electrónico, son quienes toman el tiempo final.
+
+### **Público**  
+El público puede incluir nadadores que no están compitiendo. Son los que van a ver los resultados, analizarlos o incluso reclamar sobre ellos.
+
+### **Equipos**  
+Son grupos de nadadores que tienen al menos un entrenador. En casi todas las competencias pueden obtener puntos. Todo nadador pertenece a un equipo y todo equipo tiene al menos un nadador.
+
+### **Cronómetro electrónico**  
+Es la herramienta que permite medir el tiempo de forma muy precisa en una competencia de un grupo de *k* nadadores. Este resultado se conecta directamente con
