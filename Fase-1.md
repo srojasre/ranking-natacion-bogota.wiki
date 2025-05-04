@@ -5,4 +5,4 @@ En esta fase estara el descubrimiento y analisis de requerimientos
 
 ### Subpáginas
 
-- [Actores y Usuarios](Actores-y-Usuarios)
+- [Actores y Usuarios](Fase‐1-Actores‐y‐Usuarios)
