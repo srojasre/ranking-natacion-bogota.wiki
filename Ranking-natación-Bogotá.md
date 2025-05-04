@@ -1,105 +1,128 @@
-En esta wiki encontrara todo el proceso de desarrollo de la aplicación de Ranking de natacion Bogotá. Este se desarrollara por "Fases" donde cada una representa un paso distinto para llegar al objetivo. Las fases se dividen de tal manera:
+# Wiki - Ranking de Natación Bogotá
 
-### Fase 1 - Descubrimiento y definición de requerimientos - 
+En esta wiki encontrará todo el proceso de desarrollo de la aplicación de Ranking de Natación Bogotá. Este proceso se desarrolla por "Fases", donde cada una representa un paso distinto para alcanzar el objetivo.
 
-a) Identificar actores y usuarios
- • Administrador nacional/regional
- • Cronometradores oficiales
- • Clubes y entrenadores
- • Nadadores
- • Público (consulta resultados)
+---
 
-b) Recoger requerimientos funcionales
-• Gestión de eventos (fecha, lugar, pruebas, categorías).
-• Registro de participantes (nadadores, clubes, categorías por edad/género).
-• Captura de tiempos: manual, importación de CSV/Excel o integración con sistema de cronometraje.
-• Cálculo automático de puntajes y posiciones según reglas FINA / COLDEPORTES.
-• Generación de rankings (por prueba, general, club, categoría, rango temporal).
-• Reportes y dashboards (históricos, comparativos, estadísticas).
-• Roles y permisos (quién edita, quién publica resultados).
+## Fase 1 - Descubrimiento y Definición de Requerimientos
 
-c) Requerimientos no funcionales
-• Usabilidad web responsiva (móvil y escritorio).
-• Disponibilidad / performance (consultas en tiempo real).
-• Seguridad (autenticación, cifrado de datos, backups).
-• Escalabilidad (más eventos, más nadadores).
+### a) Identificación de Actores y Usuarios
 
-### Fase 2 - Diseño de solución -
+*   Administrador nacional/regional
+*   Cronometradores oficiales
+*   Clubes y entrenadores
+*   Nadadores
+*   Público (consulta de resultados)
 
-a) Arquitectura propuesta (3 capas)
-• Front-end: SPA en React, Angular o Vue.js
-• Back-end / API: Node.js + Express, Django/Flask o .NET Core Web API
-• Base de datos relacional: PostgreSQL (por integridad de datos y consultas complejas)
-• Cache: Redis (para dashboards en tiempo real)
-• Almacenamiento de archivos: S3-compatible (logos, documentos, CSV) 
+### b) Requerimientos Funcionales
 
-b) Modelo de datos 
-• (ejemplo simplificado)
-• Nadador(id, nombre, fecha_nac, género, club_id)
-• Club(id, nombre, región, contacto) 
-• Evento(id, nombre, fecha, lugar) 
-• Prueba(id, evento_id, estilo, distancia, categoría_edad)
-• Inscripción(id, nadador_id, prueba_id) 
-• Tiempo(id, inscripción_id, cronometrador_id, tiempo_oficial, timestamp) 
-• Cronometrador(id, nombre, credencial) • ConfigRanking(prueba, fórmula_puntos, factores) 
-• Ranking(prueba_id, nadador_id, posición, puntos) 
+*   **Gestión de eventos:** Crear, editar, eliminar eventos (fecha, lugar, pruebas, categorías).
+*   **Registro de participantes:** Inscripción de nadadores, asignación a clubes, categorías por edad/género.
+*   **Captura de tiempos:**
+    *   Entrada manual.
+    *   Importación desde `CSV`/`Excel`.
+    *   (Opcional) Integración con sistema de cronometraje electrónico.
+*   **Cálculo de Ranking:** Automatización de puntajes y posiciones según reglas FINA / Liga de Bogotá / COLDEPORTES.
+*   **Generación de Rankings:** Filtros por prueba, general, club, categoría, rango temporal.
+*   **Reportes y Dashboards:** Visualización de históricos, comparativos, estadísticas clave.
+*   **Roles y Permisos:** Definición de quién puede editar qué, quién publica resultados oficiales.
 
-c) Diagrama de flujo de datos
-El administrador crea evento y pruebas.
-Clubes/entrenadores inscriben nadadores.
-Durante la competencia, los cronometradores envían tiempos.
-El motor de ranking calcula posiciones y puntos.
-El front-end muestra resultados y rankings.
+### c) Requerimientos No Funcionales
 
-### Fase 3 - Plan de desarrollo agíl -
+*   **Usabilidad:** Diseño web responsivo (adaptable a móvil y escritorio).
+*   **Disponibilidad y Rendimiento:** Sistema accesible, consultas rápidas (especialmente en tiempo real durante eventos).
+*   **Seguridad:** Autenticación segura, protección de datos (cifrado), backups regulares.
+*   **Escalabilidad:** Capacidad de manejar un número creciente de eventos, nadadores y consultas.
 
-a) Historias de usuario (ejemplos)
-• Como administrador, quiero crear/editar un evento para definir lugar y fecha.
-• Como cronometra­dor, quiero subir un CSV de tiempos para una prueba.
-• Como nadador, quiero ver mi posición y puntos en cada prueba.
-• Como público, quiero filtrar resultados por club y categoría.
+---
 
-b) MVP (versión mínima viable)
-Gestión de eventos y pruebas
-Registro de nadadores y clubes
-Captura manual de tiempos y cálculo de posiciones
-Visualización básica de resultados 
+## Fase 2 - Diseño de la Solución
 
-c) Sprint Planning (2-3 semanas cada uno) 
-• Sprint 1: Infraestructura, base de datos, user stories gestión de eventos. 
-• Sprint 2: Inscripciones, modelo nadador/club, UI básica. 
-• Sprint 3: Captura tiempos + lógica de ranking, API endpoints. 
-• Sprint 4: Front-end de resultados, filtros, seguridad básica. 
-• Sprint 5+: Reportes avanzados, roles/permisos, optimizaciones.
+### a) Arquitectura Propuesta (Modelo 3 Capas)
 
-### Fase 4 - infraestructura y DevOps - 
+*   **Front-end:** Single Page Application (SPA) - Posibles tecnologías: `React`, `Angular` o `Vue.js`.
+*   **Back-end / API:** API RESTful - Posibles tecnologías: `Node.js` + `Express`, `Python` (`Django`/`Flask`) o `.NET Core Web API`.
+*   **Base de Datos:** Relacional - `PostgreSQL` (preferida por integridad de datos y consultas complejas).
+*   **Cache:** `Redis` (para acelerar dashboards y consultas frecuentes en tiempo real).
+*   **Almacenamiento de Archivos:** Servicio compatible con `S3` (AWS S3, MinIO, DigitalOcean Spaces) para logos, documentos, CSVs importados/exportados.
 
-a) Control de versiones: GitHub/GitLab con ramas feature/master/release
+### b) Modelo de Datos (Ejemplo Simplificado)
 
-b) Integración continua: GitHub Actions / GitLab CI – tests unitarios y de integración
+*   `Nadador` (`id`, `nombre`, `fecha_nac`, `genero`, `club_id`)
+*   `Club` (`id`, `nombre`, `region`, `contacto`)
+*   `Evento` (`id`, `nombre`, `fecha_inicio`, `fecha_fin`, `lugar`)
+*   `Prueba` (`id`, `evento_id`, `estilo`, `distancia`, `categoria_edad`, `genero`)
+*   `Inscripcion` (`id`, `nadador_id`, `prueba_id`, `sembrado_tiempo` (opcional))
+*   `Tiempo` (`id`, `inscripcion_id`, `cronometrador_id` (opcional), `tiempo_oficial`, `descalificado`, `timestamp_registro`)
+*   `Cronometrador` (`id`, `nombre`, `credencial`)
+*   `ConfigRanking` (`id`, `nombre_regla`, `prueba_filtro`, `formula_puntos`, `factores_ponderacion`)
+*   `RankingResultado` (`id`, `config_ranking_id`, `prueba_id`, `nadador_id`, `posicion`, `puntos`, `fecha_calculo`)
 
-c) Deliv­ery / Deployment: contenedores Docker + Kubernetes o Docker Compose
+### c) Diagrama de Flujo de Datos (Simplificado)
 
-d) Entorno de hosting:
-• Cloud (AWS, GCP, Azure) o VPS (DigitalOcean)
-• Base de datos administrada (RDS, Cloud SQL)
+1.  **Administrador:** Crea `Evento` y define las `Pruebas`.
+2.  **Clubes/Entrenadores:** Realizan `Inscripciones` de `Nadadores` a las `Pruebas`.
+3.  **Competencia:** Los `Cronometradores` registran los `Tiempos` (manual o sistema).
+4.  **Sistema (Back-end):** El motor de ranking procesa los `Tiempos`, calcula posiciones y puntos según `ConfigRanking`, y genera `RankingResultado`.
+5.  **Usuarios (Front-end):** Consultan resultados y rankings a través de la interfaz web.
 
-e) Monitoreo y logs: Prometheus + Grafana o ELK stack
+---
 
-### Fase 5 - Pruebas, validación y lanzamiento -
+## Fase 3 - Plan de Desarrollo Ágil
 
-a) Pruebas unitarias y de integración (back-end y front-end)
+### a) Historias de Usuario (Ejemplos)
 
-b) Pruebas de carga (simular múltiples consultas simultáneas)
+*   **Como Administrador,** quiero crear y editar un evento para definir su nombre, lugar, fechas y pruebas.
+*   **Como Cronometrador,** quiero subir un archivo `CSV` con los tiempos oficiales de una prueba para que se registren en el sistema.
+*   **Como Nadador,** quiero ver mi posición y los puntos obtenidos en cada prueba en la que participé.
+*   **Como Público,** quiero poder filtrar los resultados de un evento por club y categoría de edad/género.
 
-c) Pruebas de usuario (cronometrajes reales en una competencia pilotos)
+### b) MVP (Producto Mínimo Viable)
 
-d) Corrección de bugs y mejoras de usabilidad
+*   Gestión básica de Eventos y Pruebas.
+*   Registro simple de Nadadores y Clubes.
+*   Captura manual de Tiempos.
+*   Cálculo básico de posiciones (sin puntos complejos).
+*   Visualización simple de resultados por prueba.
 
-e) Capacitación a usuarios finales (manuales y videos cortos)
+### c) Planificación de Sprints (Iteraciones de 2-3 semanas)
 
-f) Go-live y seguimiento post-lanzamiento (soporte 1er mes)
+*   **Sprint 1:** Configuración de infraestructura base (repositorio, CI/CD inicial), diseño de base de datos, historias de usuario para gestión de Eventos.
+*   **Sprint 2:** Desarrollo del modelo de Nadador/Club, funcionalidad de Inscripciones, UI básica de administración.
+*   **Sprint 3:** Implementación de captura de Tiempos, lógica inicial de cálculo de ranking, desarrollo de endpoints API clave.
+*   **Sprint 4:** Desarrollo del Front-end para visualización de resultados, implementación de filtros básicos, seguridad inicial (login).
+*   **Sprint 5+:** Reportes avanzados, gestión de Roles/Permisos detallados, optimizaciones de rendimiento, importación CSV, etc.
 
-Por ahora la fecha que se escribe esto las tecnologías a usar son variables y muchas partes de las fases son solamente posibilidades y tienen un 90% de probabilidad de tener un cambio, en ultimas es un **roadmap**
+---
 
-Todos los usuarios que lean esto son libres de colaborar con el proyecto con bugs, mejoras de rendimiento, documentación, etc... 
+## Fase 4 - Infraestructura y DevOps
+
+*   **Control de Versiones:** `Git` (Plataformas: `GitHub` / `GitLab`). Estrategia de ramas (ej: GitFlow adaptado - `feature`/`develop`/`main`/`release`).
+*   **Integración Continua (CI):** `GitHub Actions` / `GitLab CI`. Ejecución automática de tests unitarios y de integración en cada push/merge.
+*   **Entrega/Despliegue Continuo (CD):** Contenerización con `Docker`. Orquestación con `Kubernetes` (para alta disponibilidad) o `Docker Compose` (para entornos más simples).
+*   **Entorno de Hosting:**
+    *   **Cloud:** `AWS`, `GCP`, `Azure` (ofrecen servicios administrados escalables).
+    *   **VPS:** `DigitalOcean`, `Linode`, `Vultr` (mayor control, potencialmente menor costo inicial).
+    *   **Base de Datos:** Servicio administrado (ej: `AWS RDS`, `Google Cloud SQL`) o instancia propia.
+*   **Monitoreo y Logs:** `Prometheus` + `Grafana` para métricas, `ELK Stack` (Elasticsearch, Logstash, Kibana) o `Loki` + `Grafana` para logs centralizados.
+
+---
+
+## Fase 5 - Pruebas, Validación y Lanzamiento
+
+*   **Pruebas Unitarias:** Verificar componentes individuales (funciones, módulos) en back-end y front-end.
+*   **Pruebas de Integración:** Verificar la interacción entre diferentes partes del sistema (API + DB, Front + API).
+*   **Pruebas de Carga:** Simular concurrencia de usuarios para evaluar rendimiento y detectar cuellos de botella (ej: usando `k6`, `JMeter`).
+*   **Pruebas de Usuario (UAT):** Validación con usuarios reales (cronometradores, administradores) en un entorno de pre-producción o durante una competencia piloto.
+*   **Corrección de Bugs:** Iterar sobre los errores encontrados en las fases de prueba.
+*   **Mejoras de Usabilidad:** Ajustes basados en el feedback de UAT.
+*   **Capacitación:** Preparar materiales (manuales, videos cortos) para los usuarios finales.
+*   **Lanzamiento (Go-live):** Despliegue a producción.
+*   **Seguimiento Post-Lanzamiento:** Monitoreo intensivo y soporte durante el primer mes de operación.
+
+---
+
+## Notas Adicionales
+
+*   **Flexibilidad:** A la fecha de escritura, las tecnologías específicas y detalles de implementación son propuestas. **¡Existe una alta probabilidad (estimada en 90%) de que evolucionen o cambien durante el desarrollo!** Esto funciona como un *roadmap* o guía inicial.
+*   **Colaboración:** Todos los interesados son bienvenidos a colaborar con el proyecto reportando bugs, sugiriendo mejoras (rendimiento, funcionalidad), aportando a la documentación, etc.
