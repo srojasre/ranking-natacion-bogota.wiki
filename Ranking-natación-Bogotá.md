@@ -4,7 +4,7 @@ En esta wiki encontrará todo el proceso de desarrollo de la aplicación de Rank
 
 ---
 
-## Fase 1 - Descubrimiento y Definición de Requerimientos
+## Fase 1 - Descubrimiento y Definición de Requerimientos Inicio (04/05/2025) Final N/A
 
 ### a) Identificación de Actores y Usuarios
 
@@ -36,7 +36,7 @@ En esta wiki encontrará todo el proceso de desarrollo de la aplicación de Rank
 
 ---
 
-## Fase 2 - Diseño de la Solución
+## Fase 2 - Diseño de la Solución Inicio N/A
 
 ### a) Arquitectura Propuesta (Modelo 3 Capas)
 
